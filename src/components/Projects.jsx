@@ -95,32 +95,45 @@ const projects = [
     }
   },
   {
-    title: 'Medical Chatbot',
-    subtitle: 'LLM & RAG',
+    title: 'Medical RAG Chatbot',
+    subtitle: 'AI Healthcare Q&A Assistant (Live on AWS)',
     description:
-      'Built with LangChain, Pinecone, and FLAN-T5 for context-aware medical knowledge retrieval. Implements RAG pipeline for accurate, grounded responses deployed on Flask and AWS.',
-    tags: ['LangChain', 'Pinecone', 'FLAN-T5', 'RAG', 'Flask', 'AWS'],
+      'Built and deployed an end-to-end Retrieval-Augmented Generation (RAG) medical Q&A chatbot that delivers clear, plain-language answers grounded in trusted clinical reference books and hosted live on AWS.',
+    tags: [
+      'Python',
+      'LangChain',
+      'NVIDIA Nemotron',
+      'Pinecone',
+      'Flask',
+      'HTML/CSS/JavaScript',
+      'Docker',
+      'Amazon ECR',
+      'AWS EC2',
+      'GitHub Actions',
+    ],
     icon: HiChip,
     gradient: 'from-blue-500/20 to-cyan-500/20',
     accentColor: 'text-blue-400',
     borderHover: 'hover:border-blue-500/30',
     github: 'https://github.com/Jigil-ak/Medical-Chatbot-with-LLMs-LangChain-Pinecone-Flask-AWS.git',
     details: {
-      overview: 'A clinical question-answering tool that extracts verified biomedical knowledge from academic corpora to assist healthcare research and patient query screening.',
+      overview:
+        'An end-to-end Retrieval-Augmented Generation (RAG) medical Q&A chatbot hosted live on AWS. It processes trusted clinical reference books into a deduplicated Pinecone Serverless vector index and pairs LangChain semantic retrieval with NVIDIA Nemotron LLM to deliver clear, plain-language healthcare answers strictly grounded in retrieved medical context.',
       architecture: [
-        'Data Ingest: Ingests medical publications, journals, and health FAQs.',
-        'Embedding: Converts texts to dense vector embeddings using specialized biological text transformers.',
-        'Vector Store: Stores embeddings in Pinecone for ultra-fast cosine similarity search.',
-        'RAG Pipeline: Retrieves the top matching medical contexts using LangChain framework.',
-        'LLM Inference: Uses FLAN-T5 or similar clinical-tuned models to synthesize responses, citing source journals.',
-        'Deployment: Hosted via a Flask server running inside AWS ECS containers.'
+        'RAG & Vector Ingestion Pipeline: Processes clinical reference PDFs through a token-aware chunking pipeline with deterministic hash-based deduplication before generating dense semantic embeddings.',
+        'Vector Storage: Indexes NVIDIA Nemotron embeddings in Pinecone Serverless for fast semantic similarity retrieval across medical reference passages.',
+        'Hallucination-Minimized Generation: Integrates LangChain semantic retrieval with NVIDIA Nemotron LLM and strict context-grounded prompting so answers rely solely on retrieved medical context.',
+        'Thread-Safe Flask Backend: Exposes a thread-safe Flask API featuring lazy RAG chain caching and input validation to handle concurrent user queries reliably.',
+        'Interactive Web UI: Provides a responsive HTML/CSS/JavaScript chat interface with sample question chips, typing indicators, and one-click response copying.',
+        'Cloud Deployment & CI/CD: Containerizes the application with Docker and runs an automated GitHub Actions CI/CD workflow that pushes images to Amazon ECR and deploys live updates to an AWS EC2 instance.',
       ],
       keyAchievements: [
-        'Achieved sub-second latency for vector searches across over 100,000 biomedical text chunks using Pinecone indexing.',
-        'Fine-tuned retrieval parameters using LangChain retrievers to achieve 92% retrieval precision on clinical benchmarks.',
-        'Deployed the system as a scalable, load-balanced containerized app on AWS ECS.'
-      ]
-    }
+        'Built a token-aware clinical PDF ingestion pipeline with deterministic hash-based deduplication, NVIDIA Nemotron embeddings, and Pinecone Serverless indexing.',
+        'Integrated LangChain semantic retrieval with NVIDIA Nemotron LLM and strict context-grounded prompting to minimize hallucinations and keep responses anchored to trusted clinical references.',
+        'Developed a thread-safe Flask API with lazy RAG chain caching and input validation, paired with a responsive HTML/CSS/JavaScript chat UI featuring sample question chips, typing indicators, and one-click response copying.',
+        'Containerized the stack with Docker and automated live releases to AWS EC2 via GitHub Actions and Amazon ECR.',
+      ],
+    },
   },
   {
     title: 'Dental X-ray AI',
