@@ -192,25 +192,25 @@ const projects = [
     title: 'Book Recommendation Engine',
     subtitle: 'ML System',
     description:
-      'Collaborative Filtering using KNN for personalized book suggestions. Analyzes user reading patterns to deliver accurate recommendations.',
-    tags: ['KNN', 'Scikit-learn', 'Pandas', 'Python', 'ML'],
+      'Book recommendation system using SVD-based collaborative filtering and cosine similarity between learned book embeddings. Compares SVD against user-based KNN, item-based KNN, and NMF, with a Streamlit app for similar-book recommendations.',
+    tags: ['SVD', 'Surprise', 'Cosine Similarity', 'Scikit-learn', 'Pandas', 'Python', 'Streamlit'],
     icon: HiBookOpen,
     gradient: 'from-amber-500/20 to-orange-500/20',
     accentColor: 'text-amber-400',
     borderHover: 'hover:border-amber-500/30',
     github: 'https://github.com/Jigil-ak/Book_Recomendation_System.git',
     details: {
-      overview: 'An analytical recommender system that models user preferences and reading patterns to generate custom literary recommendation lists.',
+      overview: 'A collaborative-filtering recommendation system that learns latent user and book factors from explicit ratings. The Streamlit app uses cosine similarity between SVD book factors to suggest similar books.',
       architecture: [
-        'Data Ingest: Ingests user ratings and books catalogs.',
-        'Preprocessing: Filters sparse ratings and handles missing values using Pandas and NumPy.',
-        'Model: Computes K-Nearest Neighbors (KNN) distance matrices (Cosine/Minkowski) to establish user/book similarities.',
-        'Inference: Predicts ratings for unseen books and recommends top K matches.'
+        'Data Ingest: Loads the Book-Crossing ratings and book catalog and joins them by ISBN.',
+        'Preprocessing: Removes missing and duplicate records, excludes implicit ratings, and filters users with at least 50 ratings and books with at least 30 ratings.',
+        'Model: Compares user-based KNN, item-based KNN, SVD, and NMF using an 80/20 train-test split, selecting SVD for its lowest RMSE and MAE.',
+        'Inference: Computes cosine similarity between learned SVD item factors to recommend the five most similar books through Streamlit.'
       ],
       keyAchievements: [
-        'Processed over 1 million user ratings using efficient matrix manipulation libraries.',
-        'Developed hybrid recommending functionality, combining KNN collaborative filtering with genre content filters.',
-        'Achieved a Mean Absolute Error (MAE) of less than 0.75 on evaluation tests.'
+        'Loaded 1,149,780 raw rating records and prepared 9,748 explicit ratings after cleaning and filtering for model training and evaluation.',
+        'Compared four collaborative-filtering models: user-based KNN, item-based KNN, SVD, and NMF; deployed the best-performing SVD model in a Streamlit application.',
+        'Recorded SVD RMSE of 1.5811, MAE of 1.1901, and Precision@5 of 0.8121 on the notebook evaluation (80/20 train-test split).'
       ]
     }
   },
