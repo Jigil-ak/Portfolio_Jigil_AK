@@ -59,7 +59,7 @@ const projects = [
       ],
       keyAchievements: [
         'Designed a custom multi-agent synchronization and collaboration flow using FastAPI backends and Streamlit views.',
-        'Implemented vector-based semantic memory allowing agents to recall past critiques and reviews, reducing hallucination by 40%.',
+        'Implemented semantic memory using ChromaDB and a Critic Agent to identify hallucinations and logic gaps.',
         'Integrated real-time execution tracking, showing users what each agent is thinking and doing in a live timeline.'
       ]
     }
