@@ -209,7 +209,7 @@ const projects = [
       ],
       keyAchievements: [
         'Loaded 1,149,780 raw rating records and prepared 9,748 explicit ratings after cleaning and filtering for model training and evaluation.',
-        'Compared four collaborative-filtering models: user-based KNN, item-based KNN, SVD, and NMF; deployed the best-performing SVD model in a Streamlit application.',
+        'Compared four collaborative-filtering models: user-based KNN, item-based KNN, SVD, and NMF; integrated the best-performing SVD model into a Streamlit application.',
         'Recorded SVD RMSE of 1.5811, MAE of 1.1901, and Precision@5 of 0.8121 on the notebook evaluation (80/20 train-test split).'
       ]
     }
